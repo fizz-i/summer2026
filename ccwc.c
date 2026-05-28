@@ -9,7 +9,11 @@
 
 int bytes(char fileName[]){
     FILE* file_ptr = fopen(fileName, "r");
-        fseek(file_ptr, 0, SEEK_END);
+    if (file_ptr==NULL)
+    {
+        return 0;
+    }
+    fseek(file_ptr, 0, SEEK_END);
     int size_inbytes = ftell(file_ptr);
     fclose(file_ptr);
     return size_inbytes;
@@ -17,6 +21,10 @@ int bytes(char fileName[]){
 
 int lines(char fileName[]){
     FILE* file_ptr = fopen(fileName, "r");
+    if (file_ptr==NULL)
+    {
+        return 0;
+    }
     int Nlines = 0;
     for (char c = getc(file_ptr);c!=EOF; c=getc(file_ptr))
     {       
@@ -31,6 +39,11 @@ int lines(char fileName[]){
 
 int words(char fileName[]){
     FILE* file_ptr = fopen(fileName, "r");
+    if (file_ptr==NULL)
+    {
+        return 0;
+    }
+    
     int Nwords = 0;
     int c;
     int in_word = 0;
@@ -52,6 +65,10 @@ int words(char fileName[]){
 
 int characters(char fileName[]){
     FILE* file_ptr = fopen(fileName, "r");
+    if (file_ptr==NULL)
+    {
+        return 0;
+    }
     int Ncharacters = 0;
     int c;
     while ((c= fgetwc(file_ptr)) != EOF)
@@ -89,7 +106,7 @@ int main(int argc, char* argv[]){
         
         if (strcmp(argv[1], "-c")==0)
         {
-            int c;
+            char c;
             int byte = 0;
             while ((c= getchar()) != EOF)
             {
